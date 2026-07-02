@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CLOSED
+  REFUNDED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  points       Int           @default(0)
+  credits      Int           @default(0)
+  cloudGb      Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  orders       Order[]
+  pointLedgers PointLedger[]
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  sku          String   @unique
+  name         String
+  description  String
+  type         String
+  credits      Int      @default(0)
+  cloudGb      Int      @default(0)
+  priceCents   Int
+  validityDays Int      @default(30)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+model Reward {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  pointsCost   Int
+  credits      Int      @default(0)
+  cloudGb      Int      @default(0)
+  scope        String
+  validityDays Int      @default(30)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNo         String      @unique
+  userId          String
+  productId       String
+  amountCents     Int
+  status          OrderStatus @default(PENDING)
+  provider        String      @default("alipay")
+  providerTradeNo String?
+  payUrl          String?
+  rawNotify       String?
+  createdAt       DateTime    @default(now())
+  paidAt          DateTime?
+  user            User        @relation(fields: [userId], references: [id])
+  product         Product     @relation(fields: [productId], references: [id])
+}
+
+model PointLedger {
+  id        String   @id @default(cuid())
+  userId    String
+  change    Int
+  reason    String
+  refNo     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}

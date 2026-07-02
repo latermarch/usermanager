@@ -1,0 +1,17 @@
+{
+  "name": "user-center-alipay",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/backend\" \"npm run dev -w apps/frontend\"",
+    "db:push": "npm run db:push -w apps/backend",
+    "seed": "npm run seed -w apps/backend",
+    "build": "npm run build -w apps/backend && npm run build -w apps/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111; background: #fff; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 360px 1fr; }
+.sidebar { padding: 42px 38px; border-right: 1px solid #eee; }
+.brand-mini { color: #111; font-weight: 800; letter-spacing: -8px; margin-bottom: 42px; }
+.avatar { width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; color: white; background: linear-gradient(135deg, #ffd8bc, #ff80dd 45%, #5ddcff); }
+.avatar.big { width: 96px; height: 96px; font-size: 48px; }
+.sidebar h1 { margin: 0; font-size: 28px; text-align: center; letter-spacing: -0.03em; }
+.email { color: #9b9b9b; text-align: center; margin: 6px 0 18px; }
+.asset-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+.asset-row span { padding: 6px 10px; border-radius: 999px; background: #f4f0ff; color: #6c51ff; font-size: 13px; }
+nav { display: grid; gap: 8px; }
+nav button { position: relative; width: 100%; display: flex; align-items: center; gap: 14px; padding: 17px 18px; background: white; border-radius: 10px; font-weight: 700; text-align: left; }
+nav button.active { background: #f3efff; color: #2278ff; }
+.icon { width: 22px; font-size: 19px; }
+nav em { margin-left: auto; color: #ff43bb; font-size: 10px; font-style: normal; }
+.logout { margin-top: 26px; width: 100%; padding: 14px; border-radius: 10px; background: #111; color: white; }
+.main { min-width: 0; }
+.topbar { height: 66px; background: #050505; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; }
+.logo { font-weight: 800; font-size: 19px; }
+.top-actions { display: flex; align-items: center; gap: 22px; opacity: .92; }
+.small-avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: linear-gradient(135deg, #ffd8bc, #ff80dd 45%, #5ddcff); }
+.content { max-width: 1060px; margin: 64px auto; padding: 0 26px; }
+h2 { margin: 0 0 28px; font-size: 26px; letter-spacing: -0.03em; }
+.notice { position: fixed; z-index: 10; top: 82px; right: 26px; background: #111; color: white; padding: 14px 18px; border-radius: 12px; box-shadow: 0 12px 30px #0002; }
+.recommend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 28px; border: 1px solid #d8d8d8; border-radius: 10px; }
+.recommend-card { min-height: 198px; padding: 24px; border-radius: 8px; background: #fbf7ff; display: flex; flex-direction: column; }
+.app-title { display: flex; align-items: center; gap: 8px; font-size: 20px; }
+.app-icon { width: 38px; height: 38px; border-radius: 8px; background: linear-gradient(135deg, #ff9c2e, #e800ff, #226cff); color: white; display: inline-grid; place-items: center; }
+.recommend-card p { color: #666; line-height: 1.35; }
+.recommend-card a { margin-top: auto; color: #1476ff; font-size: 14px; }
+.points-bar { border: 1px solid #aeb4c0; border-radius: 8px; padding: 22px 24px; margin-bottom: 36px; font-size: 18px; }
+.points-bar strong { margin-left: 10px; font-size: 23px; }
+.tabs { display: flex; gap: 34px; margin: 0 0 10px 18px; }
+.tabs b { padding-bottom: 11px; border-bottom: 2px solid #111; }
+.tabs span { color: #555; }
+.reward-grid, .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.reward-card { overflow: hidden; min-height: 226px; border-radius: 10px; background: linear-gradient(135deg, #dffbff, #ffd6fb 55%, #ffe8db); border: 1px solid #fff; box-shadow: inset 0 0 0 1px #fff; display: flex; flex-direction: column; }
+.reward-head { padding: 28px 26px; flex: 1; }
+.reward-head h3 { margin: 0 0 28px; color: #715cff; font-size: 22px; text-align: center; }
+.reward-head p { margin: 0; color: #444; font-size: 13px; text-align: center; }
+.reward-foot { padding: 15px 20px 22px; background: linear-gradient(135deg, #366bff, #d753d8); display: grid; gap: 12px; justify-items: center; color: white; }
+.reward-foot strong { font-size: 18px; }
+.reward-foot button, .product-bottom button, .primary { min-width: 150px; padding: 11px 18px; border-radius: 6px; background: #f3efff; color: #7059ff; }
+.reward-foot button:disabled { opacity: .45; cursor: not-allowed; }
+.subtle { color: #666; margin: -16px 0 26px; }
+.product-card { min-height: 240px; padding: 26px; border: 1px solid #e4e4e4; border-radius: 16px; background: white; box-shadow: 0 10px 30px #0000000a; display: flex; flex-direction: column; justify-content: space-between; }
+.product-card h3 { margin: 16px 0 10px; font-size: 24px; color: #111; }
+.product-card p { color: #666; line-height: 1.45; }
+.pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #f3efff; color: #7059ff; font-weight: 700; font-size: 12px; }
+.product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.product-bottom strong { font-size: 24px; }
+.product-bottom button { background: #111; color: white; }
+.orders { width: 100%; border-collapse: collapse; border: 1px solid #eee; border-radius: 12px; overflow: hidden; }
+.orders th, .orders td { padding: 16px; text-align: left; border-bottom: 1px solid #eee; }
+.orders th { background: #fbf7ff; }
+.status { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.status.paid { background: #eafff2; color: #0d8a45; }
+.status.pending { background: #fff8e1; color: #9c6b00; }
+.placeholder { border: 1px dashed #ccc; border-radius: 14px; padding: 42px; color: #555; }
+.login-page { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #f7fbff, #fff7fd); }
+.login-card { width: min(420px, calc(100vw - 32px)); padding: 38px; border-radius: 24px; background: white; box-shadow: 0 30px 80px #0001; text-align: center; }
+.login-card h1 { margin: 8px 0 6px; font-size: 32px; }
+.login-card p { color: #777; margin-bottom: 24px; }
+.login-card input { width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 12px; }
+.primary { width: 100%; background: #111; color: white; margin-top: 6px; }
+.link-button { margin-top: 14px; color: #1476ff; background: transparent; }
+.error { margin: 6px 0 10px; color: #d31515; font-size: 14px; }
+@media (max-width: 1000px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid #eee; }
+  .recommend-grid, .reward-grid, .product-grid { grid-template-columns: 1fr; }
+}
